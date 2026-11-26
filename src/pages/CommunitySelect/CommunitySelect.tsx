@@ -51,24 +51,26 @@ export function CommunitySelectPage() {
         </div>
       </header>
 
-      <div className={styles.grid}>
-        {visibleCommunities.map((community) => (
-          <button
-            key={community.id}
-            type="button"
-            className={styles.card}
-            onClick={() => handleSelect(community.id)}
-          >
-            <div className={styles.imageWrap}>
-              <img
-                className={styles.image}
-                src={community.background}
-                alt={community.name}
-              />
-            </div>
-            <span className={styles.cardName}>{community.name}</span>
-          </button>
-        ))}
+      <div className={styles.scroller}>
+        <div className={styles.grid}>
+          {visibleCommunities.map((community) => (
+            <button
+              key={community.id}
+              type="button"
+              className={styles.card}
+              onClick={() => handleSelect(community.id)}
+            >
+              <div className={styles.imageWrap}>
+                <img
+                  className={styles.image}
+                  src={community.background}
+                  alt={community.name}
+                />
+              </div>
+              <span className={styles.cardName}>{community.name}</span>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   )

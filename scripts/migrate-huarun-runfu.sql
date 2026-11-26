@@ -1,4 +1,6 @@
--- 华润 · 润府重新开放。01 号桩：设备编号 STATION_006，OneNET 编号 SZCR101。
+-- 华润 · 润府重新开放。01 号桩：设备编号 STATION_006。
+-- 主控板 OneNET 编号 SZCR101（写入 onenet_device_name）；
+-- 出水量板 SZCR101ESP 在 server/deviceMetrics.js 的 ONENET_BOARD_MAP 中映射，功能分配与蓝湾 01 号相同。
 -- 在生产库执行一次。不改蓝湾、圣拿威已有设备。
 
 UPDATE communities

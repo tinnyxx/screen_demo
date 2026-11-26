@@ -19,14 +19,17 @@ const FILTER_ALARM_PERCENT = 20
 const FECES_ALARM_PERCENT = 80
 
 /**
- * OneNET 双板映射：top 板读 distance/temp/wet，esp 板读 waterout。
+ * OneNET 双板映射：top 板读 distance/temp/wet，esp 板读 waterout/waterin。
  * 同一逻辑设备任一块离线则整体离线；事件从所有关联板名合并拉取。
- * 蓝湾沿用 101/ESP。圣拿威、华润用 pet_devices.onenet_device_name
- * （圣拿威 01 号 STATION_004 / SZGXY202，华润 01 号 STATION_006 / SZCR101）。
+ * 蓝湾 01 号 STATION_001：SZGXY101 / SZGXY101ESP。
+ * 蓝湾 02 号 STATION_002：仅 ESP32C3A1（无独立出水量板，waterout 回退读 top）。
+ * 华润 01 号 STATION_006：SZCR101 / SZCR101ESP，功能分配与蓝湾 01 号相同。
+ * 未列入映射的设备（如圣拿威 STATION_004 / SZGXY202）用 pet_devices.onenet_device_name 作为单板。
  */
 const ONENET_BOARD_MAP = {
   STATION_001: { top: 'SZGXY101', esp: 'SZGXY101ESP' },
   STATION_002: { top: 'ESP32C3A1', esp: null },
+  STATION_006: { top: 'SZCR101', esp: 'SZCR101ESP' },
 }
 
 /** 大屏展示顺序：01号=STATION_001，02号=STATION_002 */
@@ -159,27 +162,18 @@ function shanghaiNowLabel() {
   return `${get('month')}/${get('day')} ${get('hour')}:${get('minute')}`
 }
 
-function resolveBoardConfig(deviceId, onenetDeviceName, communityId) {
-  if (communityId !== 'lanwan') {
-    const top = String(onenetDeviceName ?? '').trim()
-    return {
-      top: top || null,
-      esp: null,
-      eventSources: top ? [top] : [],
-    }
-  }
-
+function resolveBoardConfig(deviceId, onenetDeviceName) {
   const mapped = ONENET_BOARD_MAP[deviceId]
   if (mapped) {
     const eventSources = [mapped.top, mapped.esp].filter(Boolean)
     return { top: mapped.top, esp: mapped.esp, eventSources }
   }
 
-  const fallback = String(onenetDeviceName ?? '').trim()
+  const top = String(onenetDeviceName ?? '').trim()
   return {
-    top: fallback || null,
+    top: top || null,
     esp: null,
-    eventSources: fallback ? [fallback] : [],
+    eventSources: top ? [top] : [],
   }
 }
 
@@ -452,7 +446,7 @@ async function buildCommunityDeviceMetrics(communityId) {
   )
 
   const boardConfigs = deviceRows.map((row) =>
-    resolveBoardConfig(String(row.id), row.onenet_device_name, communityId),
+    resolveBoardConfig(String(row.id), row.onenet_device_name),
   )
 
   const propertyResults = await Promise.all(

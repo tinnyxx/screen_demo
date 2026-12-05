@@ -7,6 +7,7 @@
     "dev": "vite",
     "dev:server": "node server/index.js",
     "build": "vite build",
+    "deploy": "npm run build",
     "start": "node server/index.js",
     "check:db": "node scripts/check-db.mjs",
     "lint": "eslint .",

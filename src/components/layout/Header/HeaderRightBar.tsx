@@ -83,10 +83,12 @@ export function HeaderRightBar() {
 
   return (
     <div className={styles.headerRight}>
-      <div className={styles.weather}>
-        <WeatherIcon type={weather.iconType} className={styles.weatherIcon} />
-        <span className={styles.weatherTemp}>{formatTemperature(weather.temperature)}℃</span>
-        <span className={styles.weatherDesc}>{weather.description}</span>
+      <div className={styles.weatherBlock}>
+        <div className={styles.weather}>
+          <WeatherIcon type={weather.iconType} className={styles.weatherIcon} />
+          <span className={styles.weatherTemp}>{formatTemperature(weather.temperature)}℃</span>
+          <span className={styles.weatherDesc}>{weather.description}</span>
+        </div>
         <span className={styles.weatherHint}>{getIrrigationHint(weather.iconType)}</span>
       </div>
 

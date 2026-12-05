@@ -107,9 +107,13 @@ export function UsageStatusChart({ data }: UsageStatusChartProps) {
     })
 
     const handleResize = () => chart.resize()
+    handleResize()
     window.addEventListener('resize', handleResize)
+    const observer = new ResizeObserver(handleResize)
+    observer.observe(container)
 
     return () => {
+      observer.disconnect()
       window.removeEventListener('resize', handleResize)
       chart.dispose()
     }

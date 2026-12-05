@@ -18,3 +18,8 @@
 .overlay > * {
   pointer-events: auto;
 }
+
+/* 加载完成前仍占位布局，避免图表在 display:none 里按 0 尺寸初始化 */
+.overlayPending {
+  visibility: hidden;
+}

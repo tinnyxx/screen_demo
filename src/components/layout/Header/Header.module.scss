@@ -92,6 +92,13 @@
   color: $color-text-primary;
 }
 
+.weatherBlock {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
 .weather {
   display: flex;
   align-items: center;
@@ -112,12 +119,13 @@
 }
 
 .weatherHint {
-  margin-left: 2px;
-  padding-left: 10px;
-  border-left: 1px solid rgba(0, 240, 255, 0.35);
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
   font-size: 12px;
-  line-height: 1;
+  line-height: 1.2;
   color: #7ee8ff;
+  white-space: nowrap;
 }
 
 .actionIcon {

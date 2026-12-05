@@ -1,6 +1,9 @@
 import { useMemo } from 'react'
 import { useCommunityMocks } from '@/hooks/useActiveCommunity'
-import { useDashboardCheckinStats } from '@/hooks/useDashboardCheckinStats'
+import {
+  useDashboardCheckinSettled,
+  useDashboardCheckinStats,
+} from '@/hooks/useDashboardCheckinStats'
 import type { UsageStatusData } from '@/mock/usageStatus'
 import { UsageStatusChart } from './UsageStatusChart'
 import styles from './UsageStatusPanel.module.scss'
@@ -19,9 +22,10 @@ function toSeriesData(
 export function UsageStatusPanel() {
   const mocks = useCommunityMocks()
   const stats = useDashboardCheckinStats()
+  const settled = useDashboardCheckinSettled()
 
   const data = useMemo<UsageStatusData | null>(() => {
-    if (!mocks) return null
+    if (!mocks || !settled) return null
 
     if (!stats) return mocks.usageStatus
 
@@ -51,7 +55,7 @@ export function UsageStatusPanel() {
         },
       ],
     }
-  }, [mocks, stats])
+  }, [mocks, settled, stats])
 
   if (!data) return null
 

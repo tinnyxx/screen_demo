@@ -4,7 +4,10 @@ import baogaoDakaIcon from '@/assets/baogao_daka.png'
 import baogaoJieshuiIcon from '@/assets/baogao_jieshui.png'
 import baogaoAnniuIcon from '@/assets/baogao_anniu.png'
 import { useCommunityMocks } from '@/hooks/useActiveCommunity'
-import { useDashboardCheckinStats } from '@/hooks/useDashboardCheckinStats'
+import {
+  useDashboardCheckinSettled,
+  useDashboardCheckinStats,
+} from '@/hooks/useDashboardCheckinStats'
 import {
   formatReportValue,
   getMonthlyReportCardItems,
@@ -33,9 +36,10 @@ function parseYearMonth(monthKey: string) {
 export function MonthlyReportPanel() {
   const mocks = useCommunityMocks()
   const stats = useDashboardCheckinStats()
+  const settled = useDashboardCheckinSettled()
 
   const monthlyReport = useMemo<MonthlyReportData | null>(() => {
-    if (!mocks) return null
+    if (!mocks || !settled) return null
 
     const base = mocks.monthlyReport
     if (!stats) return base
@@ -62,7 +66,7 @@ export function MonthlyReportPanel() {
         return item
       }),
     }
-  }, [mocks, stats])
+  }, [mocks, settled, stats])
 
   if (!monthlyReport) return null
 

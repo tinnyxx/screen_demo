@@ -1,15 +1,19 @@
 import { useMemo } from 'react'
 import { useCommunityMocks } from '@/hooks/useActiveCommunity'
-import { useDashboardCheckinStats } from '@/hooks/useDashboardCheckinStats'
+import {
+  useDashboardCheckinSettled,
+  useDashboardCheckinStats,
+} from '@/hooks/useDashboardCheckinStats'
 import { compareTrendMeta, type CoreDataColumn } from '@/mock/coreData'
 import styles from './CoreDataPanel.module.scss'
 
 export function CoreDataPanel() {
   const mocks = useCommunityMocks()
   const stats = useDashboardCheckinStats()
+  const settled = useDashboardCheckinSettled()
 
   const columns = useMemo<CoreDataColumn[] | null>(() => {
-    if (!mocks) return null
+    if (!mocks || !settled) return null
 
     return mocks.coreData.columns.map((column) => {
       if (!stats) return column
@@ -43,7 +47,7 @@ export function CoreDataPanel() {
 
       return column
     })
-  }, [mocks, stats])
+  }, [mocks, settled, stats])
 
   if (!columns) return null
 

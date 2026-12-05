@@ -5,32 +5,18 @@ import qrcodeImg from '@/assets/top-qrcode.jpg'
 import managerAvatar from '@/assets/manager-img.png'
 import { useHeaderWeather } from '@/hooks/useHeaderWeather'
 import { WeatherIcon } from '@/components/weather/WeatherIcon/WeatherIcon'
+import { getIrrigationHint } from '@/components/weather/WeatherIcon/weatherTypes'
 import { useAppModeStore } from '@/stores/appModeStore'
 import { useAuthStore } from '@/stores/authStore'
 import { useCommunityStore } from '@/stores/communityStore'
 import { isSuperAdmin } from '@/config/communities'
 import styles from './Header.module.scss'
 
-function formatDate(date: Date) {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
-
-function formatTime(date: Date) {
-  const hours = String(date.getHours()).padStart(2, '0')
-  const minutes = String(date.getMinutes()).padStart(2, '0')
-  const seconds = String(date.getSeconds()).padStart(2, '0')
-  return `${hours} : ${minutes} : ${seconds}`
-}
-
 function formatTemperature(value: number) {
   return Number.isInteger(value) ? String(value) : value.toFixed(1)
 }
 
 export function HeaderRightBar() {
-  const [now, setNow] = useState(() => new Date())
   const [popupOpen, setPopupOpen] = useState(false)
   const [popupPos, setPopupPos] = useState({ top: 0, left: 0 })
   const notificationRef = useRef<HTMLDivElement>(null)
@@ -57,14 +43,6 @@ export function HeaderRightBar() {
     clearCommunity()
     setMode('hub')
   }
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setNow(new Date())
-    }, 1000)
-
-    return () => window.clearInterval(timer)
-  }, [])
 
   useEffect(() => {
     return () => {
@@ -105,18 +83,11 @@ export function HeaderRightBar() {
 
   return (
     <div className={styles.headerRight}>
-      <time className={styles.dateText} dateTime={formatDate(now)}>
-        {formatDate(now)}
-      </time>
-
-      <time className={styles.timeText} dateTime={now.toISOString()}>
-        {formatTime(now)}
-      </time>
-
       <div className={styles.weather}>
         <WeatherIcon type={weather.iconType} className={styles.weatherIcon} />
         <span className={styles.weatherTemp}>{formatTemperature(weather.temperature)}℃</span>
         <span className={styles.weatherDesc}>{weather.description}</span>
+        <span className={styles.weatherHint}>{getIrrigationHint(weather.iconType)}</span>
       </div>
 
       <div

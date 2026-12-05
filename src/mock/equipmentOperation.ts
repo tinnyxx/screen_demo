@@ -35,7 +35,7 @@ export const operationStatusMock: OperationStatusData = {
   abnormalThreshold: 80,
   warningColor: operationWarningColor,
   metricColors: operationMetricColors,
-  columns: ['设备名称', '状态', '今日使用', '土壤湿度情况', '滤芯寿命', '粪便盒状态'],
+  columns: ['设备名称', '状态', '今日使用', '土壤含水率', '滤芯寿命', '拾便盒容量'],
   devices: [
     {
       id: '1',

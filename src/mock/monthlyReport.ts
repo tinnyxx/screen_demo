@@ -63,7 +63,7 @@ export const monthlyReportMock: MonthlyReportData = {
     },
     {
       key: 'checkin',
-      title: '上月累计打卡次数',
+      title: '上月累计使用次数',
       current: 38,
       target: 50,
       targetStep: 50,

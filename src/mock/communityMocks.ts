@@ -64,7 +64,7 @@ const lanwanMocks: CommunityMockBundle = {
       },
       {
         key: 'checkin',
-        title: '上月累计打卡次数',
+        title: '上月累计使用次数',
         current: 38,
         target: 50,
         targetStep: 50,
@@ -104,7 +104,7 @@ const lanwanMocks: CommunityMockBundle = {
     columns: [
       {
         key: 'checkin',
-        title: '今日打卡次数',
+        title: '今日使用次数',
         value: '86',
         unit: '次',
         comparePercent: 12.5,
@@ -190,7 +190,7 @@ const lanwanMocks: CommunityMockBundle = {
     abnormalThreshold: 80,
     warningColor: operationWarningColor,
     metricColors: operationMetricColors,
-    columns: ['设备名称', '状态', '今日使用', '土壤湿度情况', '滤芯寿命', '粪便盒状态'],
+    columns: ['设备名称', '状态', '今日使用', '土壤含水率', '滤芯寿命', '拾便盒容量'],
     devices: [
       {
         id: '1',
@@ -321,7 +321,7 @@ const shengnaweiMocks: CommunityMockBundle = {
       },
       {
         key: 'checkin',
-        title: '上月累计打卡次数',
+        title: '上月累计使用次数',
         current: 52,
         target: 50,
         targetStep: 50,
@@ -361,7 +361,7 @@ const shengnaweiMocks: CommunityMockBundle = {
     columns: [
       {
         key: 'checkin',
-        title: '今日打卡次数',
+        title: '今日使用次数',
         value: '64',
         unit: '次',
         comparePercent: 9.2,
@@ -447,7 +447,7 @@ const shengnaweiMocks: CommunityMockBundle = {
     abnormalThreshold: 80,
     warningColor: operationWarningColor,
     metricColors: operationMetricColors,
-    columns: ['设备名称', '状态', '今日使用', '土壤湿度情况', '滤芯寿命', '粪便盒状态'],
+    columns: ['设备名称', '状态', '今日使用', '土壤含水率', '滤芯寿命', '拾便盒容量'],
     devices: [
       {
         id: '1',

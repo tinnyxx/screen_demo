@@ -17,7 +17,7 @@ export const coreDataMock: CoreDataPanelData = {
   columns: [
     {
       key: 'checkin',
-      title: '今日打卡次数',
+      title: '今日使用次数',
       value: '86',
       unit: '次',
       comparePercent: 12.5,

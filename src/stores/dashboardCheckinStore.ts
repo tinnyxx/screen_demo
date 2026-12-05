@@ -9,6 +9,8 @@ const REFRESH_MS = 60 * 1000
 interface DashboardCheckinState {
   communityId: string | null
   stats: DashboardCheckinStats | null
+  /** 当前小区的首次请求已结束（成功或失败） */
+  settled: boolean
   start: (communityId: string) => void
   stop: () => void
 }
@@ -21,16 +23,20 @@ async function loadStats(communityId: string) {
   try {
     const data = await fetchDashboardCheckinStats(communityId)
     if (activeCommunityId === communityId) {
-      useDashboardCheckinStore.setState({ stats: data, communityId })
+      useDashboardCheckinStore.setState({ stats: data, communityId, settled: true })
     }
   } catch (error) {
     console.error('获取大屏打卡统计失败', error)
+    if (activeCommunityId === communityId) {
+      useDashboardCheckinStore.setState({ settled: true })
+    }
   }
 }
 
 export const useDashboardCheckinStore = create<DashboardCheckinState>((set) => ({
   communityId: null,
   stats: null,
+  settled: false,
   start: (communityId) => {
     refCount += 1
 
@@ -39,7 +45,7 @@ export const useDashboardCheckinStore = create<DashboardCheckinState>((set) => (
     }
 
     activeCommunityId = communityId
-    set({ communityId, stats: null })
+    set({ communityId, stats: null, settled: false })
     void loadStats(communityId)
 
     if (timer !== null) {
@@ -58,6 +64,6 @@ export const useDashboardCheckinStore = create<DashboardCheckinState>((set) => (
       timer = null
     }
     activeCommunityId = null
-    set({ communityId: null, stats: null })
+    set({ communityId: null, stats: null, settled: false })
   },
 }))

@@ -13,6 +13,22 @@ $task-row-gap: 31px;
   overflow: hidden;
 }
 
+.emptyState {
+  position: absolute;
+  inset: 6px 12px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emptyImage {
+  display: block;
+  width: auto;
+  max-width: 92%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
 .scrollBody {
   position: absolute;
   top: 23px;

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
+import noneTaskImg from '@/assets/none_task.png'
 import { formatDeviceNoLabel } from '@/config/deviceSlots'
 import { useLiveCommunityMocks } from '@/hooks/useLiveCommunityMocks'
 import { sortTaskReminderItems, taskStatusMeta } from '@/mock/taskReminder'
@@ -66,6 +67,20 @@ export function TaskReminderPanel() {
   }, [sortedItems.length])
 
   if (!mocks) return null
+
+  if (sortedItems.length === 0) {
+    return (
+      <div className={styles.panel}>
+        <div className={styles.emptyState}>
+          <img
+            className={styles.emptyImage}
+            src={noneTaskImg}
+            alt="当前全区设备运行平稳，暂无待办工单"
+          />
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className={styles.panel}>

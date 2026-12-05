@@ -31,6 +31,27 @@ const weatherMatchers: { type: WeatherIconType; keywords: string[] }[] = [
   { type: 'sunny', keywords: ['晴', '晴天'] },
 ]
 
+const irrigationHints: Record<WeatherIconType, string> = {
+  sunny: '预计夜间 04:00 自动执行根区滴灌',
+  cloudy: '预计夜间 04:00 自动执行根区滴灌',
+  overcast: '预计夜间 04:00 自动执行根区滴灌',
+  'light-rain': '降雨补充墒情，今夜暂停根区滴灌',
+  'moderate-rain': '降雨补充墒情，今夜暂停根区滴灌',
+  'heavy-rain': '强降水进行中，根区滴灌已挂起',
+  thunderstorm: '雷雨天气，根区滴灌已挂起',
+  'light-snow': '低温天气，根区滴灌已挂起',
+  'moderate-snow': '低温天气，根区滴灌已挂起',
+  'heavy-snow': '低温天气，根区滴灌已挂起',
+  sleet: '雨雪天气，根区滴灌已挂起',
+  fog: '空气湿度偏高，今夜滴灌延后观察',
+  haze: '预计夜间 04:00 自动执行根区滴灌',
+  sand: '沙尘天气，根区滴灌延后观察',
+}
+
+export function getIrrigationHint(type: WeatherIconType): string {
+  return irrigationHints[type]
+}
+
 export function resolveWeatherIconType(weather: string): WeatherIconType {
   const text = weather.trim()
 

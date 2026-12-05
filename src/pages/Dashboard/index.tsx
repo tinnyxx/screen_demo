@@ -15,7 +15,7 @@ export function Dashboard() {
     <div className={styles.dashboard} aria-busy={!ready}>
       <MapBackground />
 
-      <div className={styles.overlay} hidden={!ready}>
+      <div className={`${styles.overlay}${ready ? '' : ` ${styles.overlayPending}`}`} aria-hidden={!ready}>
         <Header />
         <LeftColumn />
         <MapDeviceMarkers />

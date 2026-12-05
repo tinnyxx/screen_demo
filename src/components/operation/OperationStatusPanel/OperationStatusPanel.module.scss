@@ -11,8 +11,8 @@
 .tableWrap {
   position: absolute;
   top: 2px;
-  left: 10px;
-  right: 10px;
+  left: 4px;
+  right: 4px;
   bottom: 8px;
   overflow: hidden;
 }
@@ -25,7 +25,7 @@
 
 .table th,
 .table td {
-  padding: 0 4px;
+  padding: 0 2px;
   font-size: 10px;
   line-height: 1.2;
   color: $color-text-primary;
@@ -34,6 +34,10 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.table th {
+  text-overflow: clip;
 }
 
 .table th {
@@ -51,7 +55,7 @@
 
 .table th:nth-child(1),
 .table td:nth-child(1) {
-  width: 14%;
+  width: 16%;
 }
 
 .table th:nth-child(2),
@@ -61,16 +65,22 @@
 
 .table th:nth-child(3),
 .table td:nth-child(3) {
-  width: 12%;
+  width: 16%;
 }
 
 .table th:nth-child(4),
-.table td:nth-child(4),
+.table td:nth-child(4) {
+  width: 20%;
+}
+
 .table th:nth-child(5),
-.table td:nth-child(5),
+.table td:nth-child(5) {
+  width: 16%;
+}
+
 .table th:nth-child(6),
 .table td:nth-child(6) {
-  width: 20.666%;
+  width: 20%;
 }
 
 .statusBadge {

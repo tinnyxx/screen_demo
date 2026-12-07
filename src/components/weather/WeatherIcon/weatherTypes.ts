@@ -32,12 +32,12 @@ const weatherMatchers: { type: WeatherIconType; keywords: string[] }[] = [
 ]
 
 const irrigationHints: Record<WeatherIconType, string> = {
-  sunny: '预计夜间 04:00 自动执行根区滴灌',
-  cloudy: '预计夜间 04:00 自动执行根区滴灌',
-  overcast: '预计夜间 04:00 自动执行根区滴灌',
-  'light-rain': '降雨补充墒情，今夜暂停根区滴灌',
-  'moderate-rain': '降雨补充墒情，今夜暂停根区滴灌',
-  'heavy-rain': '强降水进行中，根区滴灌已挂起',
+  sunny: '预计夜间 04:00 自动执行根区滴灌。',
+  cloudy: '预计夜间 04:00 自动执行根区滴灌。',
+  overcast: '预计夜间 04:00 自动执行根区滴灌。',
+  'light-rain': '今日有雨，已自动暂缓滴灌以节水',
+  'moderate-rain': '今日有雨，已自动暂缓滴灌以节水',
+  'heavy-rain': '今日有雨，已自动暂缓滴灌以节水',
   thunderstorm: '雷雨天气，根区滴灌已挂起',
   'light-snow': '低温天气，根区滴灌已挂起',
   'moderate-snow': '低温天气，根区滴灌已挂起',

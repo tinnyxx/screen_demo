@@ -88,8 +88,8 @@ export function HeaderRightBar() {
           <WeatherIcon type={weather.iconType} className={styles.weatherIcon} />
           <span className={styles.weatherTemp}>{formatTemperature(weather.temperature)}℃</span>
           <span className={styles.weatherDesc}>{weather.description}</span>
+          <span className={styles.weatherHint}>{getIrrigationHint(weather.iconType)}</span>
         </div>
-        <span className={styles.weatherHint}>{getIrrigationHint(weather.iconType)}</span>
       </div>
 
       <div

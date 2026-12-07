@@ -32,7 +32,7 @@ const REPORT_LAYOUT = {
   footerLineSpacing: 60,
   footerColor: '#888888',
   footerOffsetFromBottom: 140,
-  /** 拾便袋补给下方虚线，相对海报高度（模板 1550×3940 上约为 y=3360） */
+  /** 拾便盒清理下方虚线，相对海报高度（模板 1550×3940 上约为 y=3360） */
   bagDividerRatio: 0.853,
   capsuleWidthRatio: 0.78,
   capsuleHeight: 118,

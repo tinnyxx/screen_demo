@@ -46,6 +46,6 @@ export const compareTrendMeta: Record<
   CompareTrend,
   { symbol: string; color: string }
 > = {
-  down: { symbol: '↓', color: '#4ADE80' },
-  up: { symbol: '↑', color: '#D88634' },
+  down: { symbol: '↓', color: '#D88634' },
+  up: { symbol: '↑', color: '#4ADE80' },
 }

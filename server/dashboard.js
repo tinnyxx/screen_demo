@@ -1,4 +1,5 @@
 import { sql } from './start.js'
+import { syncCommunityRiseUsage } from './riseUsage.js'
 
 export const VALID_COMMUNITY_IDS = new Set(['lanwan', 'huarun', 'shengnawei'])
 
@@ -300,25 +301,42 @@ export async function getCheckinDashboardStats(communityId = null) {
     sumWateroutDelta(deviceIds, lastMonthStart, thisMonthStart),
   ])
 
-  const checkinCompare = compareStats(todayTotal, yesterdayTotal)
+  let usageTodayTotal = todayTotal
+  let usageYesterdayTotal = yesterdayTotal
+  let usageTodayHourly = todayHourly
+  let usageYesterdayHourly = yesterdayHourly
+
+  try {
+    const rise = await syncCommunityRiseUsage(communityId)
+    if (rise?.ok) {
+      usageTodayTotal = rise.todayTotal
+      usageYesterdayTotal = rise.yesterdayTotal
+      usageTodayHourly = rise.todayHourly
+      usageYesterdayHourly = rise.yesterdayHourly
+    }
+  } catch (error) {
+    console.warn('升温使用次数同步失败，今日次数回退打卡记录:', error.message)
+  }
+
+  const checkinCompare = compareStats(usageTodayTotal, usageYesterdayTotal)
   const waterSavingCompare = compareStats(todayWaterSaving, yesterdayWaterSaving)
 
   return {
     communityId,
     today: dates.today,
     yesterday: dates.yesterday,
-    todayHourly,
-    yesterdayHourly,
-    todayTotal,
-    yesterdayTotal,
+    todayHourly: usageTodayHourly,
+    yesterdayHourly: usageYesterdayHourly,
+    todayTotal: usageTodayTotal,
+    yesterdayTotal: usageYesterdayTotal,
     comparePercent: checkinCompare.comparePercent,
     trend: checkinCompare.trend,
     lastMonth: dates.last_month,
     lastMonthTotal,
     totalCheckins,
-    // 尿液按打卡次数 × 0.08L 推算，对比与打卡同步
-    todayUrineLiters: roundLiters(todayTotal * URINE_PER_CHECKIN_L),
-    yesterdayUrineLiters: roundLiters(yesterdayTotal * URINE_PER_CHECKIN_L),
+    // 尿液按今日使用次数 × 0.08L 推算，对比与使用次数同步
+    todayUrineLiters: roundLiters(usageTodayTotal * URINE_PER_CHECKIN_L),
+    yesterdayUrineLiters: roundLiters(usageYesterdayTotal * URINE_PER_CHECKIN_L),
     lastMonthUrineLiters: roundLiters(lastMonthTotal * URINE_PER_CHECKIN_L),
     urineComparePercent: checkinCompare.comparePercent,
     urineTrend: checkinCompare.trend,

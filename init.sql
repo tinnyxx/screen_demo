@@ -55,7 +55,7 @@ CREATE TABLE IF NOT EXISTS communities (
 
 INSERT INTO communities (id, code, name, latitude, longitude, radius_m)
 VALUES
-  (1, 'huarun', '华润 · 润府', 22.74837300, 113.91219700, 100),
+  (1, 'huarun', '华润 · 润府三期', 22.74837300, 113.91219700, 100),
   (2, 'lanwan', '广兴源 · 蓝湾', 22.55759400, 113.86765200, 100),
   (3, 'shengnawei', '圣拿威 · 湾美花园', 22.74837300, 113.91219700, 100)
 ON CONFLICT (code) DO NOTHING;

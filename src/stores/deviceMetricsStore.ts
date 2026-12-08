@@ -1,14 +1,13 @@
 import { create } from 'zustand'
 import { isCommunityId } from '@/config/communities'
 import { communityMocks, type CommunityMockBundle } from '@/mock/communityMocks'
+import { SCREEN_REFRESH_MS } from '@/config/screenRefresh'
 import {
   applyDeviceMetrics,
   fetchDeviceMetrics,
   SHOW_OPS_TASKS,
   type DeviceMetricsResponse,
 } from '@/services/deviceMetricsApi'
-
-const REFRESH_MS = 60 * 1000
 const HUARUN_DEVICE_ID = 'STATION_006'
 const URINE_PER_CHECKIN_L = 0.08
 
@@ -123,7 +122,7 @@ export const useDeviceMetricsStore = create<DeviceMetricsState>((set) => ({
     }
     timer = window.setInterval(() => {
       if (activeCommunityId) void loadMetrics(activeCommunityId)
-    }, REFRESH_MS)
+    }, SCREEN_REFRESH_MS)
   },
   stop: () => {
     refCount = Math.max(0, refCount - 1)

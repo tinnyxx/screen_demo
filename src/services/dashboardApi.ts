@@ -13,6 +13,7 @@ export interface DashboardCheckinStats {
   yesterday: string
   todayHourly: HourlyCount[]
   yesterdayHourly: HourlyCount[]
+  /** 今日使用次数：升温上报按 60 秒归并后的次数 */
   todayTotal: number
   yesterdayTotal: number
   comparePercent: number

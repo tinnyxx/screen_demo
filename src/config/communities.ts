@@ -33,8 +33,8 @@ export const communities: CommunityConfig[] = [
   },
   {
     id: 'huarun',
-    name: '华润 · 润府',
-    projectName: '华润 · 润府',
+    name: '华润 · 润府三期',
+    projectName: '华润 · 润府三期',
     background: huarunBackground,
     backgroundScale: DEFAULT_BACKGROUND_SCALE,
     adminUsername: 'admin_huarun',

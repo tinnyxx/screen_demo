@@ -536,7 +536,7 @@ const huarunMocks: CommunityMockBundle = {
     ...shengnaweiMocks.monthlyReport,
     meta: {
       ...shengnaweiMocks.monthlyReport.meta,
-      communityName: '华润 · 润府',
+      communityName: '华润 · 润府三期',
     },
   },
   equipmentStatus: {

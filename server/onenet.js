@@ -177,6 +177,79 @@ export async function queryDeviceProperties(deviceName, identifiers) {
   return parsed
 }
 
+function parseReportedPropertyValue(raw) {
+  if (typeof raw !== 'string') return raw
+  try {
+    return JSON.parse(raw)
+  } catch {
+    return raw
+  }
+}
+
+/**
+ * 平台上最近一次上报的属性，不向设备下发读取命令。
+ * query-device-property-detail 在设备未订阅时会失败（dev not subscribed），
+ * 土壤湿度、超声距离仍以这里的上报值为准。
+ */
+export async function queryLatestDeviceProperties(deviceName, identifiers) {
+  const { productId, productAccessKey } = getConfig()
+  const result = await getJson(
+    '/thingmodel/query-device-property',
+    { product_id: productId, device_name: deviceName },
+    buildAuthHeader(productId, productAccessKey),
+  )
+
+  if (result.code !== 0) {
+    const error = new Error(result.msg || 'OneNET 最新属性查询失败')
+    error.code = result.code
+    throw error
+  }
+
+  const list = Array.isArray(result.data) ? result.data : result.data?.list ?? []
+  const wanted = new Set(identifiers)
+  const parsed = {}
+
+  for (const item of list) {
+    if (!item?.identifier || !wanted.has(item.identifier)) continue
+    if (item.value === undefined || item.value === null || item.value === '') continue
+    parsed[item.identifier] = parseReportedPropertyValue(item.value)
+  }
+
+  return parsed
+}
+
+/** 设备属性历史上报。identifier=data 时 value 为 rise detected 即一次升温上报。 */
+export async function queryDevicePropertyHistory(
+  deviceName,
+  { identifier, startTime, endTime, sort = 1, offset = 0, limit = 100 } = {},
+) {
+  const { productId, productAccessKey } = getConfig()
+  const result = await getJson(
+    '/thingmodel/query-device-property-history',
+    {
+      product_id: productId,
+      device_name: deviceName,
+      identifier,
+      start_time: startTime,
+      end_time: endTime,
+      sort,
+      offset,
+      limit,
+    },
+    buildAuthHeader(productId, productAccessKey),
+  )
+
+  if (result.code !== 0) {
+    const error = new Error(result.msg || 'OneNET 属性历史查询失败')
+    error.code = result.code
+    throw error
+  }
+
+  if (Array.isArray(result.data?.list)) return result.data.list
+  if (Array.isArray(result.data)) return result.data
+  return []
+}
+
 /**
  * 查询设备事件记录。warn 事件由业务层持久化，避免 OneNET 查询窗口外丢失。
  */

@@ -4,8 +4,10 @@ import {
   getAllDeviceStatuses,
   queryAllDeviceEventLogs,
   queryDeviceProperties,
+  queryLatestDeviceProperties,
 } from './onenet.js'
 import { filterDisplayedDeviceIds, getShanghaiDates } from './dashboard.js'
+import { syncCommunityRiseUsage } from './riseUsage.js'
 
 /** 滤芯寿命：1500 次打卡后为 0% */
 const FILTER_LIFE_MAX_CHECKINS = 1500
@@ -183,6 +185,27 @@ function isLogicalDeviceOnline(boards, onenetByName) {
   return names.every((name) => onenetByName.get(name)?.status === 1)
 }
 
+function missingIdentifiers(result, identifiers) {
+  return identifiers.filter(
+    (identifier) =>
+      result[identifier] === undefined ||
+      result[identifier] === null ||
+      result[identifier] === '',
+  )
+}
+
+/** 实时下发读不到时，用平台最近一次上报补齐 */
+async function fillFromLatestReport(deviceName, identifiers, result) {
+  const missing = missingIdentifiers(result, identifiers)
+  if (!deviceName || missing.length === 0) return
+
+  try {
+    Object.assign(result, await queryLatestDeviceProperties(deviceName, missing))
+  } catch (error) {
+    console.warn(`OneNET 最新属性查询失败 (${deviceName}):`, error.message)
+  }
+}
+
 async function fetchBoardProperties(boards, onenetByName) {
   const result = {}
 
@@ -195,6 +218,7 @@ async function fetchBoardProperties(boards, onenetByName) {
       console.warn(`OneNET 属性查询失败 (${topName}):`, error.message)
     }
   }
+  await fillFromLatestReport(topName, TOP_PROPERTY_IDENTIFIERS, result)
 
   const espName = boards.esp
   const espOnline = espName && onenetByName.get(espName)?.status === 1
@@ -211,6 +235,7 @@ async function fetchBoardProperties(boards, onenetByName) {
       console.warn(`OneNET 属性查询失败 (${topName}):`, error.message)
     }
   }
+  await fillFromLatestReport(espName || topName, ESP_PROPERTY_IDENTIFIERS, result)
 
   return result
 }
@@ -523,6 +548,19 @@ async function buildCommunityDeviceMetrics(communityId) {
     }),
     ),
   )
+
+  try {
+    const rise = await syncCommunityRiseUsage(communityId)
+    if (rise?.ok) {
+      for (const device of devices) {
+        if (rise.byDevice.has(device.id)) {
+          device.todayUsage = rise.byDevice.get(device.id)
+        }
+      }
+    }
+  } catch (error) {
+    console.warn('升温使用次数同步失败，运行状态今日使用回退打卡记录:', error.message)
+  }
 
   const deviceNoById = new Map(devices.map((device) => [device.id, device.deviceNo]))
   const deviceNameById = new Map(devices.map((device) => [device.id, device.name]))

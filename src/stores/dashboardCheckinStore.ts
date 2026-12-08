@@ -1,10 +1,9 @@
 import { create } from 'zustand'
+import { SCREEN_REFRESH_MS } from '@/config/screenRefresh'
 import {
   fetchDashboardCheckinStats,
   type DashboardCheckinStats,
 } from '@/services/dashboardApi'
-
-const REFRESH_MS = 60 * 1000
 
 interface DashboardCheckinState {
   communityId: string | null
@@ -53,7 +52,7 @@ export const useDashboardCheckinStore = create<DashboardCheckinState>((set) => (
     }
     timer = window.setInterval(() => {
       if (activeCommunityId) void loadStats(activeCommunityId)
-    }, REFRESH_MS)
+    }, SCREEN_REFRESH_MS)
   },
   stop: () => {
     refCount = Math.max(0, refCount - 1)

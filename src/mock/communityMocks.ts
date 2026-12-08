@@ -84,7 +84,7 @@ const lanwanMocks: CommunityMockBundle = {
       },
       {
         key: 'bag-refill',
-        title: '上月拾便袋补给',
+        title: '上月拾便盒清理',
         current: 16,
         target: 20,
         targetStep: 50,
@@ -341,7 +341,7 @@ const shengnaweiMocks: CommunityMockBundle = {
       },
       {
         key: 'bag-refill',
-        title: '上月拾便袋补给',
+        title: '上月拾便盒清理',
         current: 21,
         target: 20,
         targetStep: 50,

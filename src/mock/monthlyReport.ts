@@ -34,7 +34,7 @@ export const monthlyReportImageSections: MonthlyReportImageSection[] = [
   { itemKey: 'urine', label: '宠物尿液处理' },
   { itemKey: 'checkin', label: '文明养宠使用记录' },
   { itemKey: 'water-saving', label: '预计节水量' },
-  { itemKey: 'bag-refill', label: '拾便袋补给' },
+  { itemKey: 'bag-refill', label: '拾便盒清理' },
 ]
 
 export const monthlyReportCardItemKeys: MonthlyReportItemKey[] = [
@@ -83,7 +83,7 @@ export const monthlyReportMock: MonthlyReportData = {
     },
     {
       key: 'bag-refill',
-      title: '上月拾便袋补给',
+      title: '上月拾便盒清理',
       current: 16,
       target: 20,
       targetStep: 50,
